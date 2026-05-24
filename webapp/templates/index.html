@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center text-primary">Мой список задач</h1>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" style="width: 10%">ID</th>
+                            <th scope="col" style="width: 50%">Описание задачи</th>
+                            <th scope="col" style="width: 20%">Статус</th>
+                            <th scope="col" style="width: 20%">Дата выполнения</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td>{{ task.id }}</td>
+                            <td>{{ task.description }}</td>
+                            <td>
+                                {% if task.status == 'new' %}
+                                    <span class="badge bg-info text-dark">Новая</span>
+                                {% elif task.status == 'in_progress' %}
+                                    <span class="badge bg-warning text-dark">В процессе</span>
+                                {% elif task.status == 'done' %}
+                                    <span class="badge bg-success">Сделано</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if task.due_date %}
+                                    {{ task.due_date|date:"Y-m-d" }}
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">Задач нет. Добавьте их через админку </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
