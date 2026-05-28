@@ -1,15 +1,17 @@
 from django.db import models
 
+
 class Task(models.Model):
     STATUS_CHOICES = [
         ('new', 'Новая'),
         ('in_progress', 'В процессе'),
-        ('done', 'Сделано')
+        ('done', 'Сделано'),
     ]
 
-    description = models.TextField(max_length=1000, null=False, blank=False, verbose_name='Описание')
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', null=False, blank=False, verbose_name='Статус')
-    due_date = models.DateField(null=True, blank=True, default=None, verbose_name='Дата выполнения')
+    description = models.CharField(max_length=200, verbose_name="Краткое описание")
+    detailed_description = models.TextField(max_length=3000, null=True, blank=True, verbose_name="Подробное описание")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', verbose_name="Статус")
+    due_date = models.DateField(null=True, blank=True, verbose_name="Дата выполнения")
 
     def __str__(self):
-        return f'{self.pk}. {self.description[:30]}'
+        return self.description
