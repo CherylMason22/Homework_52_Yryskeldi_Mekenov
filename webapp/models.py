@@ -1,17 +1,25 @@
 from django.db import models
 
-
-class Task(models.Model):
-    STATUS_CHOICES = [
-        ('new', 'Новая'),
-        ('in_progress', 'В процессе'),
-        ('done', 'Сделано'),
-    ]
-
-    description = models.CharField(max_length=200, verbose_name="Краткое описание")
-    detailed_description = models.TextField(max_length=3000, null=True, blank=True, verbose_name="Подробное описание")
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', verbose_name="Статус")
-    due_date = models.DateField(null=True, blank=True, verbose_name="Дата выполнения")
+class Category(models.Model):
+    name = models.CharField(max_length=100, unique=True, verbose_name="Наименование")
+    description = models.TextField(max_length=2000, null=True, blank=True, verbose_name="Описание")
 
     def __str__(self):
-        return self.description
+        return self.name
+
+
+class Product(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Наименование")
+    description = models.TextField(max_length=2000, null=True, blank=True, verbose_name="Описание")
+    category = models.ForeignKey(
+        'webapp.Category',
+        on_delete=models.CASCADE,
+        related_name='products',
+        verbose_name="Категория"
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата и время добавления")
+    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Стоимость")
+    image = models.URLField(max_length=3000, verbose_name="Ссылка на изображение")
+
+    def __str__(self):
+        return self.name
