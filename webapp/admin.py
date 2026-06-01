@@ -1,10 +1,10 @@
 from django.contrib import admin
-from webapp.models import Task
+from webapp.models import Category, Product
 
-class TaskAdmin(admin.ModelAdmin):
-    list_display = ['id', 'description', 'status', 'due_date']
-    list_filter = ['status']
-    search_fields = ['description']
-    fields = ['description', 'detailed_description', 'status', 'due_date']
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name')
 
-admin.site.register(Task, TaskAdmin)
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'category', 'price', 'created_at')

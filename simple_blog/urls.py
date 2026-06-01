@@ -1,10 +1,17 @@
 from django.contrib import admin
 from django.urls import path
-from webapp.views import index_view, task_view, task_create_view
+from webapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', index_view, name='index'),
-    path('task/<int:pk>/', task_view, name='task_view'),
-    path('tasks/add/', task_create_view, name='task_add'),
+    path('', views.products_view, name='products_view'),
+    path('products/', views.products_view, name='products_view_alt'),
+    path('products/<int:pk>/', views.product_view, name='product_view'),
+    path('products/add/', views.product_add_view, name='product_add'),
+    path('products/<int:pk>/edit/', views.product_edit_view, name='product_edit'),
+    path('products/<int:pk>/delete/', views.product_delete_view, name='product_delete'),
+    path('categories/', views.categories_view, name='categories_view'),
+    path('categories/add/', views.category_add_view, name='category_add'),
+    path('categories/<int:pk>/edit/', views.category_edit_view, name='category_edit'),
+    path('categories/<int:pk>/delete/', views.category_delete_view, name='category_delete'),
 ]

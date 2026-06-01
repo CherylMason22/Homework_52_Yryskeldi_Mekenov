@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 600px;">
+    <h3 class="fw-bold mb-4">Редактирование: {{ product.name }}</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Название товара</label>
+            <input type="text" name="name" class="form-control" value="{{ product.name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Категория</label>
+            <select name="category" class="form-select" required>
+                {% for category in categories %}
+                <option value="{{ category.pk }}" {% if category.pk == product.category.pk %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Стоимость (сом)</label>
+            <input type="number" name="price" step="0.01" class="form-control" value="{{ product.price }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ссылка на изображение</label>
+            <input type="url" name="image" class="form-control" value="{{ product.image }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea name="description" rows="4" class="form-control">{{ product.description }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-warning">Сохранить изменения</button>
+    </form>
+</div>
+{% endblock %}
